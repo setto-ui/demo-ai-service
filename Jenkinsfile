@@ -57,7 +57,7 @@ Build: #$BUILD_NUMBER
 Nhánh: $BRANCH_NAME
 Log: $BUILD_URL"
           curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" \
-            -d chat_id="$CHAT" --data-urlencode text="$MSG" > /dev/null
+            -d chat_id="$CHAT" --data-urlencode text="$MSG"; echo
         '''
       }
     }

@@ -24,9 +24,12 @@ pipeline {
     stage('Deploy dev/test') {
       steps {
         sh '''
-          IMAGE_TAG=$TAG docker compose -f docker-compose.dev.yml up -d
+          docker rm -f ai-service-dev || true
+          docker run -d --name ai-service-dev -p 8100:8000 \
+            --env-file .env.dev $IMAGE:$TAG
           sleep 5
-          curl -fs http://localhost:8100/health
+          docker exec ai-service-dev python -c \
+            "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/health').read())"
         '''
       }
     }

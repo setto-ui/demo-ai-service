@@ -22,6 +22,9 @@ pipeline {
       steps { sh 'docker build -t $IMAGE:$TAG .' }
     }
     stage('Deploy dev/test') {
+      when {
+        anyOf { branch 'dev'; branch 'main' }
+      }
       steps {
         sh '''
           docker rm -f ai-service-dev || true
@@ -34,13 +37,15 @@ pipeline {
       }
     }
     stage('Approve production') {
+      when { branch 'main' }
       steps { input message: 'Deploy lên production?' }
     }
     stage('Deploy production') {
+      when { branch 'main' }
       steps { echo 'TODO: thêm lệnh deploy production' }
     }
   }
   post {
-    failure { echo 'Pipeline lỗi: xem log ở stage bị đỏ' }
+    failure { echo "Pipeline lỗi ở nhánh ${env.BRANCH_NAME}: xem log ở stage bị đỏ" }
   }
 }

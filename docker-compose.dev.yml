@@ -1,0 +1,10 @@
+# Môi trường dev/test: khác cổng, khác .env so với production
+services:
+  ai-service-dev:
+    image: demo-ai-service:${IMAGE_TAG:-dev}
+    container_name: ai-service-dev
+    ports:
+      - "8100:8000"
+    env_file:
+      - .env.dev
+    restart: unless-stopped

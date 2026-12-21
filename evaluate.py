@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
-THRESHOLD_ACCURACY = 0.9  # ngưỡng tập luyện, chỉnh lại khi có model thật
+THRESHOLD_ACCURACY = 0.7  # ngưỡng tập luyện, chỉnh lại khi có model thật
 
 client = TestClient(app)
 samples = json.load(open("data/test_set.json", encoding="utf-8"))

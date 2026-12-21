@@ -18,6 +18,17 @@ pipeline {
         '''
       }
     }
+    stage('Eval') {
+      steps {
+        sh '''
+          . .venv/bin/activate
+          python evaluate.py
+        '''
+      }
+      post {
+        always { archiveArtifacts artifacts: 'metrics.json', allowEmptyArchive: true }
+      }
+    }
     stage('Build image') {
       steps { sh 'docker build -t $IMAGE:$TAG .' }
     }

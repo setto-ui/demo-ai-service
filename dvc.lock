@@ -1,0 +1,23 @@
+schema: '2.0'
+stages:
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+    - path: app
+      hash: md5
+      md5: 14d5beb37bdabc32be31b80cc1176c3b.dir
+      size: 1577
+      nfiles: 4
+    - path: data/test_set.json
+      hash: md5
+      md5: a9d99e9bf9bb33703f544f10f233331d
+      size: 404
+    - path: evaluate.py
+      hash: md5
+      md5: 140876629d186013ce8565c64fc55e95
+      size: 1150
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: fc70a1322137abcc4be2db22ab82d24a
+      size: 92
